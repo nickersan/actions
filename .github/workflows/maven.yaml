@@ -10,6 +10,10 @@ on:
         description: "Must match tn-parent's compiler release"
         type: string
         default: '25'
+      apt-packages:
+        description: "Ubuntu packages the build needs, space-separated (e.g. ffmpeg for tn-media-service's integration tests); none by default"
+        type: string
+        default: ''
     secrets:
       WORKFLOW_TOKEN:
         description: 'A PAT with repo and write:packages scopes'
@@ -48,6 +52,10 @@ jobs:
           java-version: ${{ inputs.java-version }}
           distribution: temurin
           cache: maven
+
+      - name: Install packages
+        if: inputs.apt-packages != ''
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ${{ inputs.apt-packages }}
 
       - name: Describe project
         id: project

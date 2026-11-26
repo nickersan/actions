@@ -75,6 +75,9 @@ The repo needs a `WORKFLOW_TOKEN` secret: a PAT with `repo` and `write:packages`
 (a push made with `GITHUB_TOKEN` starts no workflows), and reads and publishes packages.
 This repo needs it too, for Renovate.
 
+A Maven build that needs Ubuntu packages (tn-media-service's integration tests run `ffmpeg`) names them with
+`with: apt-packages: ffmpeg` beside `uses:`; they are installed before the build. None are installed by default.
+
 A repo with a `Dockerfile` also pushes its image in the same release, tagged with that release's version. For Maven,
 `tn-parent`'s `docker` profile builds it as `${docker-image-repository}:${project.version}` and the jar is deployed too;
 for npm, `scripts/build-image.sh` builds it as the repo's name. (The separate `<name>-container` repos are archived: every
