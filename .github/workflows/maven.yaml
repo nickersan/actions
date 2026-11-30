@@ -1,6 +1,7 @@
 # Builds a Maven repo on each push to main and, when the commits since the last release hold a feat or fix, releases it:
 # the version is bumped (see version/next), committed and tagged, then the artifacts are deployed to GitHub Packages.
 # A service with a Dockerfile also pushes its image to ghcr.io in the same release, tagged with that release's version.
+# Any files the build leaves in target/release-assets/ are attached to the GitHub release.
 name: maven
 
 on:
@@ -116,7 +117,11 @@ jobs:
           version: ${{ steps.next.outputs.version }}
           token: ${{ github.token }}
 
+      # files the build left in target/release-assets/ (e.g. a BFF's openapi.json, written by its tests) are attached
       - name: Create GitHub release
         if: steps.release.outputs.pushed == 'true'
-        run: gh release create "v${{ steps.next.outputs.version }}" --verify-tag --generate-notes
+        run: |
+          shopt -s nullglob
+          assets=(target/release-assets/*)
+          gh release create "v${{ steps.next.outputs.version }}" --verify-tag --generate-notes -- "${assets[@]}"
 
