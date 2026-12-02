@@ -41,6 +41,7 @@ module.exports = {
     'nickersan/okayat-admin-web',
     'nickersan/okayat-mobile',
     'nickersan/okayat-acceptance',
+    'nickersan/okayat-holding',
   ],
   onboarding: false,
   requireConfig: 'optional',
