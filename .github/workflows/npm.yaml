@@ -19,10 +19,22 @@ on:
       WORKFLOW_TOKEN:
         description: 'A PAT with repo and write:packages scopes'
         required: true
+    # for a job the caller runs after a release, e.g. one that attaches more to the GitHub release
+    outputs:
+      released:
+        description: 'true when this build pushed a release and created its GitHub release'
+        value: ${{ jobs.build.outputs.released }}
+      version:
+        description: 'The version released, or the current one when nothing was'
+        value: ${{ jobs.build.outputs.version }}
 
 jobs:
   build:
     runs-on: ubuntu-24.04
+
+    outputs:
+      released: ${{ steps.release.outputs.pushed == 'true' }}
+      version: ${{ steps.next.outputs.version }}
 
     concurrency:
       # a newer push to a branch supersedes the build of an older one; main is never cancelled, as it may be mid-release
