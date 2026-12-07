@@ -25,6 +25,7 @@ module.exports = {
     'nickersan/tn-temporary-token-service',
     'nickersan/okayat-bff',
     'nickersan/okayat-spot-service',
+    'nickersan/okayat-club-service',
     'nickersan/okayat-terms-service',
     'nickersan/okayat-moderation-service',
     'nickersan/okayat-profile-service',
