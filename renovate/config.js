@@ -33,6 +33,7 @@ module.exports = {
     'nickersan/okayat-post-service',
     'nickersan/okayat-error-report-service',
     'nickersan/okayat-advertising-service',
+    'nickersan/okayat-beta-service',
     'nickersan/okayat-event',
     'nickersan/okayat-message-format',
     'nickersan/okayat-event-routing-service',
